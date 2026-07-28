@@ -1,0 +1,1248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kartik Kumar — AI & Automation Analyst Portfolio</title>
+  <meta name="description" content="Portfolio of Kartik Kumar, AI & Automation Analyst specializing in ML pipelines, NLP chatbots, and intelligent automation for D2C operations.">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    /* ==========================================================================
+       1. VARIABLES & RESET
+       ========================================================================== */
+    :root {
+      --bg-cream: #FAF7F2;
+      --bg-card: #FFFDF9;
+      --ink-main: #1A1918;
+      --ink-muted: #5C564E;
+      --accent-coral: #E05A47;
+      --accent-soft: #FDF0ED;
+      --washi-gold: #F0E5C9;
+      --border-line: #E6DFD3;
+      --shadow-sm: 0 4px 12px rgba(26, 25, 24, 0.04);
+      --shadow-md: 0 8px 24px rgba(26, 25, 24, 0.08);
+      --font-display: 'Syne', sans-serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-hand: 'Caveat', cursive;
+      --font-mono: 'JetBrains Mono', monospace;
+      --transition-smooth: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-cream);
+      color: var(--ink-main);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    /* Subtle background grid pattern */
+    body {
+      background-image: 
+        linear-gradient(to right, rgba(230, 223, 211, 0.3) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(230, 223, 211, 0.3) 1px, transparent 1px);
+      background-size: 32px 32px;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    /* ==========================================================================
+       2. TYPOGRAPHY & SCRAPBOOK ACCENTS
+       ========================================================================== */
+    .kicker {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent-coral);
+      display: inline-block;
+      margin-bottom: 0.75rem;
+      font-weight: 600;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+      letter-spacing: -0.02em;
+    }
+
+    .handwritten {
+      font-family: var(--font-hand);
+      font-size: 1.4rem;
+      color: var(--accent-coral);
+      line-height: 1.2;
+    }
+
+    /* Washi tape visual effect */
+    .washi-tape {
+      position: absolute;
+      top: -12px;
+      left: 20px;
+      width: 90px;
+      height: 24px;
+      background: var(--washi-gold);
+      opacity: 0.85;
+      transform: rotate(-3deg);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+      z-index: 2;
+    }
+    .washi-tape::after {
+      content: '';
+      position: absolute;
+      right: -4px;
+      top: 0;
+      bottom: 0;
+      width: 8px;
+      background: var(--bg-cream);
+      clip-path: polygon(0 0, 100% 25%, 0 50%, 100% 75%, 0 100%);
+    }
+
+    /* Pin / Note accent */
+    .pinned-card {
+      position: relative;
+      transition: transform 0.3s var(--transition-smooth), box-shadow 0.3s var(--transition-smooth);
+    }
+    .pinned-card:hover {
+      transform: translateY(-4px) rotate(0.5deg);
+      box-shadow: var(--shadow-md);
+    }
+
+    /* ==========================================================================
+       3. LAYOUT & NAVIGATION
+       ========================================================================== */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    .grid-12 {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 1.5rem;
+    }
+
+    section {
+      padding: 6rem 0;
+      border-bottom: 1px dashed var(--border-line);
+      position: relative;
+    }
+
+    /* Sticky Magazine Nav */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(250, 247, 242, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-line);
+    }
+
+    .nav-wrapper {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 70px;
+    }
+
+    .logo {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .logo-badge {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      background: var(--ink-main);
+      color: var(--bg-cream);
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.9rem;
+      font-weight: 600;
+      position: relative;
+      padding: 4px 0;
+      transition: color 0.2s;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0%;
+      height: 2px;
+      background: var(--accent-coral);
+      transition: width 0.3s var(--transition-smooth);
+    }
+
+    .nav-links a:hover::after,
+    .nav-links a.active::after {
+      width: 100%;
+    }
+
+    .nav-toggle {
+      display: none;
+      font-size: 1.5rem;
+    }
+
+    /* ==========================================================================
+       4. HERO SECTION
+       ========================================================================== */
+    #hero {
+      padding: 8rem 0 5rem 0;
+      min-height: calc(100vh - 70px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .hero-grid {
+      align-items: center;
+    }
+
+    .hero-content {
+      grid-column: span 8;
+    }
+
+    .hero-sidebar {
+      grid-column: span 4;
+      position: relative;
+    }
+
+    .hero-name {
+      font-family: var(--font-display);
+      font-size: clamp(3rem, 6.5vw, 5.5rem);
+      font-weight: 800;
+      line-height: 1.02;
+      letter-spacing: -0.03em;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-tagline {
+      font-size: clamp(1.2rem, 2.2vw, 1.6rem);
+      line-height: 1.4;
+      color: var(--ink-muted);
+      border-left: 3px solid var(--accent-coral);
+      padding-left: 1.25rem;
+      margin-bottom: 2.5rem;
+      font-style: italic;
+    }
+
+    .hero-badge-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--washi-gold);
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+      transform: rotate(-1deg);
+    }
+
+    .scroll-cue {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-family: var(--font-hand);
+      font-size: 1.3rem;
+      color: var(--accent-coral);
+      margin-top: 1rem;
+    }
+
+    .scroll-cue svg {
+      animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+      40% { transform: translateY(-8px); }
+      60% { transform: translateY(-4px); }
+    }
+
+    .lab-note-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-line);
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .grid-preview-strip {
+      margin-top: 5rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--border-line);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+    }
+
+    .strip-item {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+    }
+
+    .strip-item strong {
+      display: block;
+      color: var(--ink-main);
+      font-size: 1rem;
+      font-family: var(--font-body);
+    }
+
+    /* ==========================================================================
+       5. ABOUT SECTION
+       ========================================================================== */
+    .about-bio {
+      grid-column: span 7;
+    }
+
+    .about-sidebar {
+      grid-column: span 5;
+    }
+
+    .bio-lead {
+      font-size: 1.35rem;
+      font-weight: 600;
+      line-height: 1.4;
+      margin-bottom: 1.5rem;
+      color: var(--ink-main);
+    }
+
+    .bio-text {
+      color: var(--ink-muted);
+      margin-bottom: 1.25rem;
+      font-size: 1.05rem;
+    }
+
+    .skill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+
+    .tag {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      background: rgba(26, 25, 24, 0.05);
+      padding: 4px 10px;
+      border-radius: 4px;
+      border: 1px solid var(--border-line);
+    }
+
+    /* ==========================================================================
+       6. EDUCATION & EXPERIENCE (SWISS TIMELINE)
+       ========================================================================== */
+    .timeline-item {
+      grid-column: span 12;
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 1.5rem;
+      padding: 2rem 0;
+      border-bottom: 1px solid var(--border-line);
+      position: relative;
+    }
+
+    .timeline-item:last-child {
+      border-bottom: none;
+    }
+
+    .timeline-date {
+      grid-column: span 3;
+      font-family: var(--font-mono);
+      font-size: 0.95rem;
+      color: var(--ink-muted);
+    }
+
+    .timeline-content {
+      grid-column: span 9;
+    }
+
+    .timeline-title {
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+
+    .timeline-subtitle {
+      font-weight: 600;
+      color: var(--accent-coral);
+      margin-bottom: 0.75rem;
+    }
+
+    .timeline-bullets {
+      padding-left: 1.25rem;
+      color: var(--ink-muted);
+    }
+
+    .timeline-bullets li {
+      margin-bottom: 0.5rem;
+    }
+
+    .circled-accent {
+      position: relative;
+      display: inline-block;
+      padding: 2px 8px;
+    }
+
+    .circled-accent::before {
+      content: '';
+      position: absolute;
+      inset: -2px -6px;
+      border: 2px solid var(--accent-coral);
+      border-radius: 55% 45% 60% 40% / 40% 60% 40% 60%;
+      transform: rotate(-2deg);
+      pointer-events: none;
+    }
+
+    /* ==========================================================================
+       7. PROJECTS SECTION (PINTEREST / BEHANCE GRID)
+       ========================================================================== */
+    .project-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-line);
+      border-radius: 12px;
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 100%;
+      position: relative;
+    }
+
+    .project-card.span-8 { grid-column: span 8; }
+    .project-card.span-4 { grid-column: span 4; }
+    .project-card.span-6 { grid-column: span 6; }
+
+    .project-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+
+    .project-type {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      color: var(--accent-coral);
+    }
+
+    .project-title {
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+    }
+
+    .project-desc {
+      color: var(--ink-muted);
+      margin-bottom: 1.5rem;
+      font-size: 0.95rem;
+    }
+
+    .case-study-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--ink-main);
+      padding: 8px 0;
+      border-bottom: 2px solid var(--accent-coral);
+      width: fit-content;
+      margin-top: auto;
+      transition: gap 0.2s;
+    }
+
+    .case-study-btn:hover {
+      gap: 0.75rem;
+    }
+
+    /* Modal / Drawer for Case Studies */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(26, 25, 24, 0.6);
+      backdrop-filter: blur(4px);
+      z-index: 1000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+
+    .modal-backdrop.active {
+      display: flex;
+    }
+
+    .modal-content {
+      background: var(--bg-cream);
+      border: 1px solid var(--border-line);
+      border-radius: 16px;
+      max-width: 750px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 2.5rem;
+      position: relative;
+      box-shadow: var(--shadow-md);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 1.5rem;
+      right: 1.5rem;
+      font-size: 1.5rem;
+      cursor: pointer;
+      background: var(--bg-card);
+      border: 1px solid var(--border-line);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .case-study-block {
+      margin-top: 1.5rem;
+      padding: 1.25rem;
+      background: var(--bg-card);
+      border-left: 4px solid var(--accent-coral);
+      border-radius: 0 8px 8px 0;
+    }
+
+    .case-study-block h4 {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: var(--accent-coral);
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+
+    /* ==========================================================================
+       8. RESUME & CONTACT
+       ========================================================================== */
+    .resume-box {
+      grid-column: span 12;
+      background: var(--bg-card);
+      border: 2px dashed var(--border-line);
+      border-radius: 16px;
+      padding: 3.5rem 2rem;
+      text-align: center;
+      position: relative;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      background: var(--ink-main);
+      color: var(--bg-cream);
+      padding: 1rem 2rem;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 1rem;
+      transition: transform 0.2s var(--transition-smooth), background 0.2s;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-coral);
+      transform: translateY(-2px);
+    }
+
+    .contact-grid {
+      grid-column: span 12;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+    }
+
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.85rem 1rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border-line);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--accent-coral);
+    }
+
+    footer {
+      padding: 3rem 0;
+      border-top: 1px solid var(--border-line);
+      text-align: center;
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+    }
+
+    /* Scroll reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s var(--transition-smooth), transform 0.6s var(--transition-smooth);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 900px) {
+      .hero-content, .hero-sidebar, .about-bio, .about-sidebar {
+        grid-column: span 12;
+      }
+      .project-card.span-8, .project-card.span-4, .project-card.span-6 {
+        grid-column: span 12;
+      }
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+      .timeline-date {
+        grid-column: span 12;
+        margin-bottom: 0.25rem;
+      }
+      .timeline-content {
+        grid-column: span 12;
+      }
+      .grid-preview-strip {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .nav-links {
+        display: none;
+      }
+      .nav-toggle {
+        display: block;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==========================================================================
+     HEADER / NAVIGATION
+     ========================================================================== -->
+  <header>
+    <div class="container nav-wrapper">
+      <a href="#hero" class="logo">
+        <!-- EDIT: Your Name / Initials -->
+        Kartik Kumar <span class="logo-badge">LAB</span>
+      </a>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="#about">01 — About</a></li>
+          <li><a href="#education">02 — Education</a></li>
+          <li><a href="#experience">03 — Experience</a></li>
+          <li><a href="#projects">04 — Projects</a></li>
+          <li><a href="#resume">05 — Resume</a></li>
+          <li><a href="#contact">06 — Contact</a></li>
+        </ul>
+      </nav>
+      <button class="nav-toggle" aria-label="Toggle navigation">
+        <i data-lucide="menu"></i>
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ==========================================================================
+       1. HERO SECTION
+       ========================================================================== -->
+    <section id="hero">
+      <div class="grid-12 hero-grid">
+        <div class="hero-content">
+          <div class="hero-badge-tag">
+            <i data-lucide="sparkles" style="width: 14px; height: 14px;"></i>
+            <!-- EDIT: Your exact Role / Focus -->
+            <span>AI & AUTOMATION ANALYST • D2C Growth Systems</span>
+          </div>
+          <!-- EDIT: Your Name -->
+          <h1 class="hero-name">Kartik Kumar.</h1>
+          <!-- EDIT: Your Personal Tagline -->
+          <p class="hero-tagline">
+            "Architecting ML pipelines, NLP chatbots, and intelligent automation that turn D2C data into revenue."
+          </p>
+          <div class="scroll-cue">
+            <span>Scroll down to inspect the lab notes</span>
+            <i data-lucide="arrow-down" style="width: 18px; height: 18px;"></i>
+          </div>
+        </div>
+
+        <div class="hero-sidebar">
+          <div class="lab-note-card pinned-card">
+            <div class="washi-tape"></div>
+            <span class="kicker">Quick Spec</span>
+            <h3 style="font-family: var(--font-display); margin-bottom: 0.75rem;">Current Focus</h3>
+            <p style="font-size: 0.9rem; color: var(--ink-muted); margin-bottom: 1rem;">
+              Building intelligent automation and Claude AI–powered analytics that recover revenue and cut manual workload for D2C operations.
+            </p>
+            <div class="handwritten">
+              ✦ Open to AI & Automation Engineering roles
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-preview-strip">
+        <div class="strip-item">
+          <span>01 / FOCUS</span>
+          <strong>AI Automation & NLP</strong>
+        </div>
+        <div class="strip-item">
+          <span>02 / STACK</span>
+          <strong>Python • LangChain • N8N</strong>
+        </div>
+        <div class="strip-item">
+          <span>03 / STATUS</span>
+          <strong>Open to Opportunities</strong>
+        </div>
+        <div class="strip-item">
+          <span>04 / LOCATION</span>
+          <strong>New Delhi, India</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+       2. ABOUT ME SECTION
+       ========================================================================== -->
+    <section id="about" class="reveal">
+      <span class="kicker">01 — ABOUT ME</span>
+      <h2 class="section-title">An engineer's brain with a researcher's curiosity.</h2>
+      
+      <div class="grid-12">
+        <div class="about-bio">
+          <!-- EDIT: Your Bio Copy -->
+          <p class="bio-lead">
+            I'm an AI & Automation Analyst with 1+ year of HandS on experience architecting ML pipelines, NLP chatbots, and intelligent automation systems for D2C operations.
+          </p>
+          <p class="bio-text">
+            My work sits at the intersection of data, automation, and applied AI. I've recovered 15–20% of abandoned cart revenue through Python-based workflows, cut manual workload by 40% with intelligent data pipelines, and accelerated executive decision-making using Claude AI–powered analytics.
+          </p>
+          <p class="bio-text">
+            I'm skilled across Python, SQL, and Power BI, and comfortable owning a project end-to-end — from ML model development to full-stack build-out, UI/UX changes, and optimization.
+          </p>
+          
+          <div style="margin-top: 2rem;">
+            <span class="handwritten" style="display: block; margin-bottom: 0.5rem;">Core Technical Stack:</span>
+            <div class="skill-list">
+              <span class="tag">Python</span>
+              <span class="tag">SQL</span>
+              <span class="tag">Power BI</span>
+              <span class="tag">NLP / LLM / Prompt Engineering</span>
+              <span class="tag">LangChain / RAG</span>
+              <span class="tag">Agentic AI / N8N</span>
+              <span class="tag">Django</span>
+              <span class="tag">REST APIs / Chatbot Dev</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="about-sidebar">
+          <div class="lab-note-card pinned-card" style="transform: rotate(1deg);">
+            <span class="kicker">Notebook Entry</span>
+            <h3 style="font-family: var(--font-display); font-size: 1.2rem; margin-bottom: 1rem;">Personal Rules of Engineering</h3>
+            <ul style="padding-left: 1.2rem; font-size: 0.9rem; color: var(--ink-muted);" class="timeline-bullets">
+              <li>Automate the workflow before automating the decision.</li>
+              <li>Every pipeline should free up someone's time, not just data.</li>
+              <li>A chatbot is only as good as its resolution rate.</li>
+              <li>Insights are only useful if leadership can act on them fast.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+       3. EDUCATION SECTION
+       ========================================================================== -->
+    <section id="education" class="reveal">
+      <span class="kicker">02 — EDUCATION</span>
+      <h2 class="section-title">Academic Foundations</h2>
+
+      <div class="grid-12">
+        <!-- EDIT: Education Item 1 -->
+        <div class="timeline-item">
+          <div class="timeline-date">
+            <span class="circled-accent">2024 — 2026</span>
+          </div>
+          <div class="timeline-content">
+            <h3 class="timeline-title">Master of Science — AI & Data Analytics</h3>
+            <div class="timeline-subtitle">Amity University, Noida</div>
+            <ul class="timeline-bullets">
+              <li>Focused coursework in machine learning, data analytics, and applied AI systems.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- EDIT: Education Item 2 -->
+        <div class="timeline-item">
+          <div class="timeline-date">
+            <span>2021 — 2024</span>
+          </div>
+          <div class="timeline-content">
+            <h3 class="timeline-title">Bachelor of Computer Applications (BCA)</h3>
+            <div class="timeline-subtitle">Jagannath Institute of Management Sciences, Delhi</div>
+            <ul class="timeline-bullets">
+              <li>Built foundations in programming, databases, and full-stack development.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- EDIT: Education Item 3 -->
+        <div class="timeline-item">
+          <div class="timeline-date">
+            <span>2023</span>
+          </div>
+          <div class="timeline-content">
+            <h3 class="timeline-title">O-Level Certification</h3>
+            <div class="timeline-subtitle">NIELIT (National Institute of Electronics & Information Technology)</div>
+            <ul class="timeline-bullets">
+              <li>Certified foundational program in IT and computer applications.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+       4. EXPERIENCE SECTION
+       ========================================================================== -->
+    <section id="experience" class="reveal">
+      <span class="kicker">03 — EXPERIENCE</span>
+      <h2 class="section-title">Where I've Built</h2>
+
+      <div class="grid-12">
+        <!-- EDIT: Experience Item 1 -->
+        <div class="timeline-item">
+          <div class="timeline-date">
+            <span class="circled-accent">Nov 2025 — Apr 2026</span>
+          </div>
+          <div class="timeline-content">
+            <h3 class="timeline-title">Intern — AI Engineer (D2C Division)</h3>
+            <div class="timeline-subtitle">Merlin Brands • New Delhi, India</div>
+            <ul class="timeline-bullets">
+              <li>Architected and launched abandoned cart recovery workflows in Python, winning back high-intent drop-off customers and directly boosting D2C top-line revenue.</li>
+              <li>Engineered end-to-end intelligent data calling pipelines that improved outreach efficiency and cut manual data collection time by 40%, freeing analyst bandwidth for strategic tasks.</li>
+              <li>Created an NLP-powered customer support chatbot using Python and REST APIs, handling 500+ monthly queries with faster resolution and higher satisfaction ratings.</li>
+              <li>Leveraged Claude AI to surface weekly business insights from customer and sales data, enabling faster, evidence-based decision-making across the D2C business unit.</li>
+              <li>Spearheaded customer loyalty program rollout and website UX optimization, lifting repeat purchase rates and strengthening user engagement metrics.</li>
+            </ul>
+            <div style="margin-top: 1rem;" class="skill-list">
+              <span class="tag">Python</span>
+              <span class="tag">Claude AI</span>
+              <span class="tag">REST APIs</span>
+              <span class="tag">Workflow Automation</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- EDIT: Experience Item 2 -->
+        <div class="timeline-item">
+          <div class="timeline-date">
+            <span>May 2024 — Jul 2024</span>
+          </div>
+          <div class="timeline-content">
+            <h3 class="timeline-title">Intern — Full-Stack & AI Development</h3>
+            <div class="timeline-subtitle">Sphinx Sommet Solutions • New Delhi, India</div>
+            <ul class="timeline-bullets">
+              <li>Delivered full-stack web applications using modern JavaScript frameworks and RESTful APIs within agile sprint cycles.</li>
+              <li>Developed AI-powered recruitment tools that streamlined candidate screening, trimming manual HR workload by ~50% and sharpening shortlisting accuracy for client hiring pipelines.</li>
+            </ul>
+            <div style="margin-top: 1rem;" class="skill-list">
+              <span class="tag">JavaScript</span>
+              <span class="tag">REST APIs</span>
+              <span class="tag">Full-Stack Dev</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- EDIT: Experience Item 3 -->
+        <div class="timeline-item">
+          <div class="timeline-date">
+            <span>Oct 2023</span>
+          </div>
+          <div class="timeline-content">
+            <h3 class="timeline-title">Intern — Data Analysis</h3>
+            <div class="timeline-subtitle">NSIC (National Small Industries Corporation) • New Delhi, India</div>
+            <ul class="timeline-bullets">
+              <li>Queried and cleansed raw datasets using SQL (MySQL) and statistical analysis, converting unstructured data into clear business intelligence for stakeholders.</li>
+              <li>Produced data reports and visualizations that informed organizational planning and operational strategy.</li>
+            </ul>
+            <div style="margin-top: 1rem;" class="skill-list">
+              <span class="tag">SQL</span>
+              <span class="tag">MySQL</span>
+              <span class="tag">Data Visualization</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+       5. PROJECTS SECTION
+       ========================================================================== -->
+    <section id="projects" class="reveal">
+      <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 2rem;">
+        <div>
+          <span class="kicker">04 — PROJECTS</span>
+          <h2 class="section-title" style="margin-bottom: 0;">Key Projects & Achievements</h2>
+        </div>
+        <span class="handwritten" style="transform: rotate(-2deg);">Click any card for the case study ➔</span>
+      </div>
+
+      <div class="grid-12">
+        <!-- EDIT: Project 1 -->
+        <div class="project-card span-8 pinned-card">
+          <div class="washi-tape"></div>
+          <div class="project-meta">
+            <span class="project-type">SALES & AI INSIGHTS</span>
+            <span class="tag">Claude AI • Analytics</span>
+          </div>
+          <h3 class="project-title">Record Sales: Highest-Ever Monthly Revenue</h3>
+          <p class="project-desc">
+            Collaborated with sales to achieve highest-ever monthly revenue of Rs. 2.65 Crore using AI insights and targeted outreach pipelines.
+          </p>
+          <button class="case-study-btn" onclick="openModal('project-1')">
+            Read Case Study <i data-lucide="arrow-up-right" style="width: 16px;"></i>
+          </button>
+        </div>
+
+        <!-- EDIT: Project 2 -->
+        <div class="project-card span-4 pinned-card">
+          <div class="project-meta">
+            <span class="project-type">AUTOMATION / D2C</span>
+            <span class="tag">Python • REST APIs</span>
+          </div>
+          <h3 class="project-title">Cart Recovery System</h3>
+          <p class="project-desc">
+            Constructed a Python pipeline for abandoned cart recovery, recapturing 15–20% of lost orders for Merlin Brands' D2C revenue.
+          </p>
+          <button class="case-study-btn" onclick="openModal('project-2')">
+            Read Case Study <i data-lucide="arrow-up-right" style="width: 16px;"></i>
+          </button>
+        </div>
+
+        <!-- EDIT: Project 3 -->
+        <div class="project-card span-6 pinned-card">
+          <div class="project-meta">
+            <span class="project-type">NLP / CHATBOT</span>
+            <span class="tag">Claude AI • Python</span>
+          </div>
+          <h3 class="project-title">AI Support Chatbot</h3>
+          <p class="project-desc">
+            Deployed a production Claude AI–integrated chatbot that resolved tickets 60% faster and lifted customer satisfaction scores by 35%.
+          </p>
+          <button class="case-study-btn" onclick="openModal('project-3')">
+            Read Case Study <i data-lucide="arrow-up-right" style="width: 16px;"></i>
+          </button>
+        </div>
+
+        <!-- EDIT: Project 4 -->
+        <div class="project-card span-6 pinned-card">
+          <div class="project-meta">
+            <span class="project-type">DATA PIPELINES</span>
+            <span class="tag">Python • Automation</span>
+          </div>
+          <h3 class="project-title">Data Calling Pipelines</h3>
+          <p class="project-desc">
+            Streamlined outreach automation, slashing manual data collection by 40% and enabling 3x more leads per day.
+          </p>
+          <button class="case-study-btn" onclick="openModal('project-4')">
+            Read Case Study <i data-lucide="arrow-up-right" style="width: 16px;"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+       6. RESUME SECTION
+       ========================================================================== -->
+    <section id="resume" class="reveal">
+      <span class="kicker">05 — RESUME</span>
+      <h2 class="section-title">Curriculum Vitae</h2>
+
+      <div class="resume-box">
+        <div class="washi-tape" style="left: 50%; transform: translateX(-50%) rotate(1deg);"></div>
+        <h3 style="font-family: var(--font-display); font-size: 2rem; margin-bottom: 0.5rem;">Looking for the full breakdown?</h3>
+        <p style="color: var(--ink-muted); max-width: 500px; margin: 0 auto 2rem auto;">
+          Download a print-ready PDF containing my complete work history, technical skills, and key achievements.
+        </p>
+        <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+          <!-- EDIT: Link to your resume PDF -->
+          <a href="./resume.pdf" target="_blank" class="btn-primary">
+            <i data-lucide="download" style="width: 18px;"></i> Download Resume (PDF)
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+       7. CONTACT SECTION
+       ========================================================================== -->
+    <section id="contact" class="reveal">
+      <span class="kicker">06 — CONTACT</span>
+      <h2 class="section-title">Let's Build Something Together</h2>
+
+      <div class="contact-grid">
+        <div>
+          <p class="bio-lead">
+            I'm always interested in discussing new AI research, engineering challenges, or potential collaborations.
+          </p>
+          <p class="bio-text">
+            Drop me a message via the form, or reach out directly through any of my public channels below.
+          </p>
+
+          <div style="margin-top: 2rem; display: flex; flex-direction: column; gap: 1rem;">
+            <!-- EDIT: Contact info -->
+            <a href="mailto:kartikbhagat.073@gmail.com" style="display: flex; align-items: center; gap: 0.75rem; font-weight: 600;">
+              <i data-lucide="mail" style="color: var(--accent-coral);"></i> kartikbhagat.073@gmail.com
+            </a>
+            <a href="tel:+919868099784" style="display: flex; align-items: center; gap: 0.75rem; font-weight: 600;">
+              <i data-lucide="phone" style="color: var(--accent-coral);"></i> +91-9868099784
+            </a>
+            <a href="https://linkedin.com/in/kartikkumarb" target="_blank" style="display: flex; align-items: center; gap: 0.75rem; font-weight: 600;">
+              <i data-lucide="linkedin" style="color: var(--accent-coral);"></i> linkedin.com/in/kartikkumarb
+            </a>
+            <a href="https://github.com/kartikbhagat073-cloud" target="_blank" style="display: flex; align-items: center; gap: 0.75rem; font-weight: 600;">
+              <i data-lucide="github" style="color: var(--accent-coral);"></i> github.com/kartikbhagat073-cloud
+            </a>
+          </div>
+
+          <div style="margin-top: 3rem;" class="handwritten">
+            Thanks for scrolling all the way down! ☕
+          </div>
+        </div>
+
+        <div>
+          <!-- EDIT: Form endpoint — currently sends to kartikbhagat.073@gmail.com via FormSubmit -->
+          <form id="contact-form" class="contact-form" action="https://formsubmit.co/kartikbhagat.073@gmail.com" method="POST">
+            <input type="hidden" name="_subject" value="New message from portfolio site">
+            <input type="hidden" name="_template" value="table">
+            <input type="hidden" name="_captcha" value="false">
+            <div class="form-group">
+              <label style="font-size: 0.85rem; font-weight: 600; display: block; margin-bottom: 0.4rem;">YOUR NAME</label>
+              <input type="text" name="name" placeholder="Ada Lovelace" required>
+            </div>
+            <div class="form-group">
+              <label style="font-size: 0.85rem; font-weight: 600; display: block; margin-bottom: 0.4rem;">EMAIL ADDRESS</label>
+              <input type="email" name="email" placeholder="ada@example.com" required>
+            </div>
+            <div class="form-group">
+              <label style="font-size: 0.85rem; font-weight: 600; display: block; margin-bottom: 0.4rem;">MESSAGE</label>
+              <textarea rows="5" name="message" placeholder="Tell me about your project or opportunity..." required></textarea>
+            </div>
+            <button type="submit" id="contact-submit-btn" class="btn-primary" style="width: 100%; justify-content: center;">
+              Send Message <i data-lucide="send" style="width: 16px;"></i>
+            </button>
+            <p id="contact-form-status" style="font-size: 0.85rem; margin-top: 0.5rem; display: none;"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>© <span id="year"></span> Kartik Kumar. Designed with Swiss precision & Scrapbook warmth.</p>
+    </div>
+  </footer>
+
+  <!-- ==========================================================================
+     MODAL DIALOGS FOR PROJECT CASE STUDIES
+     ========================================================================== -->
+  <div id="modal-backdrop" class="modal-backdrop" onclick="closeModalOnBackdrop(event)">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeModal()"><i data-lucide="x"></i></button>
+      <div id="modal-body">
+        <!-- Content dynamically injected via JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+     JAVASCRIPT LOGIC
+     ========================================================================== -->
+  <script>
+    // Initialize Lucide Icons
+    lucide.createIcons();
+
+    // Set dynamic copyright year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Intersection Observer for scroll-triggered reveal animations
+    const observerOptions = {
+      root: null,
+      rootMargin: '0px',
+      threshold: 0.15
+    };
+
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+    // Active Link Highlighting on Scroll
+    const sections = document.querySelectorAll('section');
+    const navLinks = document.querySelectorAll('.nav-links a');
+
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop;
+        const sectionHeight = section.clientHeight;
+        if (pageYOffset >= (sectionTop - 150)) {
+          current = section.getAttribute('id');
+        }
+      });
+
+      navLinks.forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('href') === `#${current}`) {
+          link.classList.add('active');
+        }
+      });
+    });
+
+    // Case Study Modal Data
+    const projectCaseStudies = {
+      'project-1': {
+        title: 'Record Sales: Highest-Ever Monthly Revenue',
+        stack: 'Claude AI • Analytics • Outreach Automation',
+        problem: 'The D2C sales team needed sharper, faster visibility into customer and sales data to prioritize high-intent outreach.',
+        approach: 'Partnered with sales to build Claude AI–powered analytics and targeted outreach pipelines that surfaced weekly business insights.',
+        outcome: 'Helped the team achieve its highest-ever monthly revenue of Rs. 2.65 Crore.'
+      },
+      'project-2': {
+        title: 'Cart Recovery System',
+        stack: 'Python • REST APIs • Workflow Automation',
+        problem: 'High-intent customers were abandoning carts before checkout, leaving revenue on the table for the D2C business.',
+        approach: 'Architected and launched a Python-based abandoned cart recovery workflow to re-engage drop-off customers automatically.',
+        outcome: 'Recaptured 15–20% of lost orders, directly boosting D2C top-line revenue.'
+      },
+      'project-3': {
+        title: 'AI Support Chatbot',
+        stack: 'Claude AI • Python • REST APIs',
+        problem: 'Customer support was handling a growing volume of repetitive queries with slow resolution times.',
+        approach: 'Built and deployed an NLP-powered chatbot integrated with Claude AI to handle common customer support queries via REST APIs.',
+        outcome: 'Resolved 500+ monthly queries 60% faster and lifted customer satisfaction scores by 35%.'
+      },
+      'project-4': {
+        title: 'Data Calling Pipelines',
+        stack: 'Python • Data Integration • Automation',
+        problem: 'Manual data collection for outreach was consuming significant analyst time and limiting daily lead volume.',
+        approach: 'Engineered end-to-end intelligent data calling pipelines to automate outreach data collection and prep.',
+        outcome: 'Cut manual data collection time by 40% while enabling 3x more leads per day.'
+      }
+    };
+
+    function openModal(projectId) {
+      const data = projectCaseStudies[projectId];
+      if (!data) return;
+
+      const modalBody = document.getElementById('modal-body');
+      modalBody.innerHTML = `
+        <span class="kicker">CASE STUDY</span>
+        <h2 style="font-family: var(--font-display); font-size: 2rem; margin-bottom: 0.5rem;">${data.title}</h2>
+        <p style="font-family: var(--font-mono); font-size: 0.85rem; color: var(--accent-coral); margin-bottom: 1.5rem;">${data.stack}</p>
+        
+        <div class="case-study-block">
+          <h4>01 / The Problem</h4>
+          <p style="color: var(--ink-muted);">${data.problem}</p>
+        </div>
+
+        <div class="case-study-block">
+          <h4>02 / The Approach</h4>
+          <p style="color: var(--ink-muted);">${data.approach}</p>
+        </div>
+
+        <div class="case-study-block">
+          <h4>03 / The Outcome & Metrics</h4>
+          <p style="color: var(--ink-muted);">${data.outcome}</p>
+        </div>
+      `;
+
+      document.getElementById('modal-backdrop').classList.add('active');
+    }
+
+    function closeModal() {
+      document.getElementById('modal-backdrop').classList.remove('active');
+    }
+
+    function closeModalOnBackdrop(e) {
+      if (e.target.id === 'modal-backdrop') {
+        closeModal();
+      }
+    }
+
+
+  </script>
+</body>
+</html>
